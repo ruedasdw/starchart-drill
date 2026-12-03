@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6 Practice Exam</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;600;700;800&display=swap">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #0f1729; color: #f7f3ec; padding: 0 16px 60px;
+  }
+  h1, h2, .wm { font-family: "Atkinson Hyperlegible", Inter, Arial, sans-serif; }
+  .top {
+    position: sticky; top: 0; z-index: 5; background: #0f1729; color: #f7f3ec;
+    margin: 0 -16px 14px; padding: 10px 18px 12px;
+    border-bottom: 1px solid #232f52;
+  }
+  .lockup { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .lockup svg { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+  .wm { font-weight: 700; font-size: 17px; letter-spacing: .2px; }
+  .desc { font-size: 10.5px; letter-spacing: 3px; color: #f5b942; font-weight: 700; margin-top: 3px; }
+  .top h1 { font-size: 18px; margin: 0 0 2px; font-weight: 700; }
+  .top .prog { font-size: 12.5px; color: rgba(247,243,236,.7); }
+  .bar { height: 7px; background: #232f52; border-radius: 999px; margin-top: 7px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0%; background: #f5b942; transition: width .25s; border-radius: 999px; }
+  .sec { font-size: 18px; margin: 26px 2px 10px; color: #f5b942; }
+  .qcard {
+    background: #161f3a; border: 2px solid #2a3558; border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 12px;
+  }
+  .qcard.right { border-color: #4cc98f; }
+  .qcard.wrong { border-color: #ed8360; background: #1d1e33; }
+  .qhead { font-size: 15.5px; font-weight: 700; margin-bottom: 9px; }
+  .qn {
+    display: inline-block; background: #f5b942; color: #0f1729; border-radius: 8px;
+    padding: 1px 8px; font-size: 13px; margin-right: 5px; font-variant-numeric: tabular-nums;
+  }
+  .mark { font-size: 15px; }
+  .qcard.wrong .mark::after { content: "look again!"; color: #ed8360; font-size: 13px; font-weight: 800; }
+  .qcard.right .mark::after { content: "✓"; color: #4cc98f; font-weight: 800; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 480px) { .opts { grid-template-columns: 1fr; } }
+  .opt {
+    font: inherit; font-size: 14.5px; text-align: left; cursor: pointer;
+    background: #232f52; border: 2px solid #39466f; border-radius: 12px;
+    padding: 10px 12px; color: #f7f3ec;
+    box-shadow: 0 2px 0 #0a101f;
+  }
+  .opt.sel { background: #f7f3ec; color: #0f1729; border-color: #f7f3ec; font-weight: 700; }
+  .opt.showright { outline: 3px solid #4cc98f; background: #12301f; color: #f7f3ec; font-weight: 700; }
+  .opt.sel.showright { background: #4cc98f; color: #0f1729; }
+  .revealbox {
+    margin-top: 9px; border-top: 1.5px dashed #39466f; padding-top: 8px;
+    font-size: 13.5px; color: #4cc98f; font-weight: 600;
+  }
+  .checkzone { text-align: center; margin: 26px 0 10px; }
+  .bigbtn {
+    font: inherit; font-size: 18px; font-weight: 800; cursor: pointer;
+    background: #2fa36b; color: #fff; border: none; border-radius: 14px;
+    padding: 14px 34px; box-shadow: 0 3px 0 #1d6b45;
+  }
+  .score { font-size: 17px; font-weight: 800; margin-top: 12px; }
+  .score .flagged { color: #ed8360; }
+  .parent {
+    margin-top: 34px; border-radius: 16px;
+    background: #f7f3ec; color: #1e2233; padding: 14px 16px;
+  }
+  .parent h2 { font-size: 16px; margin: 0 0 7px; color: #1e2233; }
+  .parent input {
+    font: inherit; font-size: 16px; padding: 9px 12px; border: 2px solid #cfc6b4;
+    border-radius: 10px; width: 130px; background: #fff; color: #1e2233;
+  }
+  .parent button {
+    font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+    background: #f5b942; color: #0f1729; border: none; border-radius: 10px;
+    padding: 10px 18px; margin-left: 6px; box-shadow: 0 2px 0 #b9861f;
+  }
+  .pwmsg { font-size: 13.5px; margin-top: 7px; color: #c75a38; font-weight: 700; }
+  .reviewlist { font-size: 14px; margin-top: 9px; }
+
+  .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 .08em; font-size: .92em; }
+  .fr .den { border-top: .09em solid currentColor; }
+  .opt { font-size: 16px; min-height: 52px; }
+  .opt .fr { font-size: 1.02em; }
+  .qhead { font-size: 16.5px; line-height: 1.45; }
+  .symq { font-size: 28px; letter-spacing: 2px; margin-top: 6px; color: #f5b942; }
+  table.qt { border-collapse: collapse; margin-top: 8px; font-size: 15px; font-weight: 600; }
+  table.qt th, table.qt td { border: 1.5px solid #39466f; padding: 3px 14px; }
+  table.qt th { color: #f5b942; font-size: 13px; }
+  table.qt td:last-child { text-align: center; }
+  .intro { background: #161f3a; border: 2px dashed #f5b942; border-radius: 14px; padding: 10px 14px; font-size: 15px; line-height: 1.45; margin-bottom: 4px; }
+  .intro b { color: #f5b942; }
+
+  .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 .08em; font-size: .9em; }
+  .fr .den { border-top: .09em solid currentColor; }
+  i.v { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; padding: 0 .03em; }
+  sup { font-size: .68em; line-height: 0; }
+  .opt { font-size: 17px; min-height: 54px; }
+  .qhead { font-size: 17px; line-height: 1.5; }
+  .qp i.v, .opt i.v { font-size: 1.08em; }
+  .intro { background: #161f3a; border: 2px dashed #f5b942; border-radius: 14px; padding: 10px 14px; font-size: 15px; line-height: 1.45; margin-bottom: 10px; }
+  .intro b { color: #f5b942; }
+  .bysec { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  .secchip { font-size: 13.5px; font-weight: 600; background: #232f52; border: 2px solid #ed8360; border-radius: 999px; padding: 5px 12px; }
+  .secchip b { color: #ed8360; margin-left: 4px; }
+  .secchip.full { border-color: #4cc98f; } .secchip.full b { color: #4cc98f; }
+  .clearq { font: inherit; font-size: 14px; background: none; border: none; color: rgba(247,243,236,.55); text-decoration: underline; cursor: pointer; padding: 10px; margin-top: 8px; }
+</style></head>
+<body>
+  <div class="top">
+    <div class="lockup"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <rect width="640" height="640" rx="120" fill="#0F1729"/>
+  <g transform="translate(60,190) scale(0.494)">
+    <path fill="#F7F3EC" d="M915.61,342.15c-35.13,30.74-89.5,22.29-113.65-17.66L611.96,11.58c-4.36-7.19-12.17-11.58-20.59-11.58h-237.26l207.62,341.94-.24.21c-35.13,30.74-89.5,22.29-113.65-17.66L257.85,11.58c-4.36-7.19-12.17-11.58-20.59-11.58H0l346.93,571.37c19.95,32.86,67.83,32.34,87.05-.96l64.26-111.29,65.88-113.26,136.93,225.51c19.95,32.86,67.83,32.34,87.05-.96l64.26-111.29,72.99-125.48-9.73,8.51Z"/>
+    <path fill="#F5B942" d="M780,28 C850,2 895,12 912,46 C929,12 974,2 1044,28 L1044,196 C980,176 938,184 912,214 C886,184 844,176 780,196 Z"/>
+    <path stroke="#0F1729" stroke-width="16" fill="none" d="M912,52 L912,208"/>
+  </g>
+</svg><span class="wm">wasiendo</span><span class="desc">ACADEMY</span></div>
+    <h1>Chapter 6 Expressions — Practice Exam</h1>
+    <div class="prog"><span id="done">0</span> of 33 answered · tap one answer per question, then hit CHECK at the bottom</div>
+    <div class="bar"><div id="barfill"></div></div>
+  </div>
+  <div class="intro"><b>Like the real test.</b> No cards, no notes. Work every problem on scratch paper, one step per line. All new numbers.</div>
+<h2 class="sec">Lesson 1 · Exponents</h2>
+<div class="qcard" id="q1" data-n="1" data-sec="L1">
+      <div class="qhead"><span class="qn">1</span> <span class="qp">What is the value of 5<sup>3</sup>?</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q1" data-i="0">15</button><button class="opt" data-q="q1" data-i="1">53</button><button class="opt" data-q="q1" data-i="2">125</button><button class="opt" data-q="q1" data-i="3">25</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q2" data-n="2" data-sec="L1">
+      <div class="qhead"><span class="qn">2</span> <span class="qp">Write 4 × 4 × 4 × 4 × 4 × 4 using an exponent.</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q2" data-i="0">4<sup>6</sup></button><button class="opt" data-q="q2" data-i="1">6<sup>4</sup></button><button class="opt" data-q="q2" data-i="2">24</button><button class="opt" data-q="q2" data-i="3">4 × 6</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q3" data-n="3" data-sec="L1">
+      <div class="qhead"><span class="qn">3</span> <span class="qp">Find the value of 0.3<sup>2</sup>.</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q3" data-i="0">0.9</button><button class="opt" data-q="q3" data-i="1">0.09</button><button class="opt" data-q="q3" data-i="2">0.6</button><button class="opt" data-q="q3" data-i="3">0.06</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q4" data-n="4" data-sec="L1">
+      <div class="qhead"><span class="qn">4</span> <span class="qp">Find the value of (<span class="fr"><span class="num">1</span><span class="den">2</span></span>)<sup>4</sup>.</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q4" data-i="0"><span class="fr"><span class="num">4</span><span class="den">2</span></span></button><button class="opt" data-q="q4" data-i="1"><span class="fr"><span class="num">1</span><span class="den">16</span></span></button><button class="opt" data-q="q4" data-i="2"><span class="fr"><span class="num">1</span><span class="den">8</span></span></button><button class="opt" data-q="q4" data-i="3"><span class="fr"><span class="num">4</span><span class="den">8</span></span></button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q5" data-n="5" data-sec="L1">
+      <div class="qhead"><span class="qn">5</span> <span class="qp">Evaluate 40 − 3<sup><i class="v">x</i></sup> when <i class="v">x</i> = 3.</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q5" data-i="0">67</button><button class="opt" data-q="q5" data-i="1">13</button><button class="opt" data-q="q5" data-i="2">31</button><button class="opt" data-q="q5" data-i="3">34</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<h2 class="sec">Lesson 2 · Order of Operations</h2>
+<div class="qcard" id="q6" data-n="6" data-sec="L2">
+      <div class="qhead"><span class="qn">6</span> <span class="qp">8 + 6 × 3</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q6" data-i="0">42</button><button class="opt" data-q="q6" data-i="1">17</button><button class="opt" data-q="q6" data-i="2">26</button><button class="opt" data-q="q6" data-i="3">72</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q7" data-n="7" data-sec="L2">
+      <div class="qhead"><span class="qn">7</span> <span class="qp">30 − 2(4 + 5)</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q7" data-i="0">27</button><button class="opt" data-q="q7" data-i="1">21</button><button class="opt" data-q="q7" data-i="2">252</button><button class="opt" data-q="q7" data-i="3">12</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q8" data-n="8" data-sec="L2">
+      <div class="qhead"><span class="qn">8</span> <span class="qp">72 ÷ (1 + 2)<sup>2</sup> × 4</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q8" data-i="0">48</button><button class="opt" data-q="q8" data-i="1">2</button><button class="opt" data-q="q8" data-i="2">32</button><button class="opt" data-q="q8" data-i="3">18</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q9" data-n="9" data-sec="L2">
+      <div class="qhead"><span class="qn">9</span> <span class="qp">Evaluate 7<i class="v">n</i> − 5 when <i class="v">n</i> = 6.</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q9" data-i="0">37</button><button class="opt" data-q="q9" data-i="1">71</button><button class="opt" data-q="q9" data-i="2">8</button><button class="opt" data-q="q9" data-i="3">7</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q10" data-n="10" data-sec="L2">
+      <div class="qhead"><span class="qn">10</span> <span class="qp">Movie tickets cost $9 each. Popcorn costs $4 each. Which expression gives the total for 5 tickets and 2 popcorns?</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q10" data-i="0">5(9) + 2(4) = $53</button><button class="opt" data-q="q10" data-i="1">(5 + 2)(9 + 4) = $91</button><button class="opt" data-q="q10" data-i="2">5(9) + 4 = $49</button><button class="opt" data-q="q10" data-i="3">5 + 9 + 2 + 4 = $20</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<h2 class="sec">Lesson 3 · Variables & Expressions</h2>
+<div class="qcard" id="q11" data-n="11" data-sec="L3">
+      <div class="qhead"><span class="qn">11</span> <span class="qp">Which one is an expression?</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q11" data-i="0"><i class="v">x</i> = 4</button><button class="opt" data-q="q11" data-i="1">3<i class="v">x</i> + 7 = 19</button><button class="opt" data-q="q11" data-i="2">3<i class="v">x</i> + 7</button><button class="opt" data-q="q11" data-i="3">12 = 5 + 7</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q12" data-n="12" data-sec="L3">
+      <div class="qhead"><span class="qn">12</span> <span class="qp">Which one does NOT mean 8 times <i class="v">n</i>?</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q12" data-i="0">8(<i class="v">n</i>)</button><button class="opt" data-q="q12" data-i="1">8 + <i class="v">n</i></button><button class="opt" data-q="q12" data-i="2">8 · <i class="v">n</i></button><button class="opt" data-q="q12" data-i="3">8<i class="v">n</i></button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q13" data-n="13" data-sec="L3">
+      <div class="qhead"><span class="qn">13</span> <span class="qp">Evaluate <span class="fr"><span class="num">45</span><span class="den"><i class="v">x</i></span></span> when <i class="v">x</i> = 5.</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q13" data-i="0">40</button><button class="opt" data-q="q13" data-i="1">225</button><button class="opt" data-q="q13" data-i="2">50</button><button class="opt" data-q="q13" data-i="3">9</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q14" data-n="14" data-sec="L3">
+      <div class="qhead"><span class="qn">14</span> <span class="qp">Evaluate <i class="v">y</i> + <i class="v">x</i><i class="v">z</i> when <i class="v">x</i> = 3, <i class="v">y</i> = 5, <i class="v">z</i> = 4.</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q14" data-i="0">17</button><button class="opt" data-q="q14" data-i="1">32</button><button class="opt" data-q="q14" data-i="2">39</button><button class="opt" data-q="q14" data-i="3">12</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<h2 class="sec">Lesson 4 · Words → Math</h2>
+<div class="qcard" id="q15" data-n="15" data-sec="L4">
+      <div class="qhead"><span class="qn">15</span> <span class="qp">Which operation does the word <b>quotient</b> mean?</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q15" data-i="0">division</button><button class="opt" data-q="q15" data-i="1">subtraction</button><button class="opt" data-q="q15" data-i="2">multiplication</button><button class="opt" data-q="q15" data-i="3">addition</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q16" data-n="16" data-sec="L4">
+      <div class="qhead"><span class="qn">16</span> <span class="qp">Write an expression: 4 less than <i class="v">m</i></span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q16" data-i="0">4 − <i class="v">m</i></button><button class="opt" data-q="q16" data-i="1"><i class="v">m</i> ÷ 4</button><button class="opt" data-q="q16" data-i="2"><i class="v">m</i> − 4</button><button class="opt" data-q="q16" data-i="3">4<i class="v">m</i></button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q17" data-n="17" data-sec="L4">
+      <div class="qhead"><span class="qn">17</span> <span class="qp">Write an expression: twice the difference of <i class="v">n</i> and 7</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q17" data-i="0">(<i class="v">n</i> − 7) + 2</button><button class="opt" data-q="q17" data-i="1">2 · <i class="v">n</i> − 7</button><button class="opt" data-q="q17" data-i="2">2 · (7 − <i class="v">n</i>)</button><button class="opt" data-q="q17" data-i="3">2 · (<i class="v">n</i> − 7)</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q18" data-n="18" data-sec="L4">
+      <div class="qhead"><span class="qn">18</span> <span class="qp">Write an expression: three less than the quotient of <i class="v">y</i> and 4</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q18" data-i="0">(4 ÷ <i class="v">y</i>) − 3</button><button class="opt" data-q="q18" data-i="1">(<i class="v">y</i> ÷ 4) − 3</button><button class="opt" data-q="q18" data-i="2">3 − (<i class="v">y</i> ÷ 4)</button><button class="opt" data-q="q18" data-i="3">(<i class="v">y</i> − 3) ÷ 4</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<h2 class="sec">Lesson 6 · Distribute & Factor</h2>
+<div class="qcard" id="q19" data-n="19" data-sec="L6">
+      <div class="qhead"><span class="qn">19</span> <span class="qp">Use the distributive property: 5(<i class="v">x</i> + 4)</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q19" data-i="0">5<i class="v">x</i> + 4</button><button class="opt" data-q="q19" data-i="1">9<i class="v">x</i></button><button class="opt" data-q="q19" data-i="2">5<i class="v">x</i> + 20</button><button class="opt" data-q="q19" data-i="3"><i class="v">x</i> + 20</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q20" data-n="20" data-sec="L6">
+      <div class="qhead"><span class="qn">20</span> <span class="qp">Use the distributive property: 7(<i class="v">m</i> − 2)</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q20" data-i="0"><i class="v">m</i> − 14</button><button class="opt" data-q="q20" data-i="1">7<i class="v">m</i> − 2</button><button class="opt" data-q="q20" data-i="2">7<i class="v">m</i> − 14</button><button class="opt" data-q="q20" data-i="3">7<i class="v">m</i> + 14</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q21" data-n="21" data-sec="L6">
+      <div class="qhead"><span class="qn">21</span> <span class="qp">Which one shows 4(106) using the distributive property?</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q21" data-i="0">4(100)(6)</button><button class="opt" data-q="q21" data-i="1">4(100) + 6</button><button class="opt" data-q="q21" data-i="2">4 + 100 + 6</button><button class="opt" data-q="q21" data-i="3">4(100) + 4(6)</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q22" data-n="22" data-sec="L6">
+      <div class="qhead"><span class="qn">22</span> <span class="qp">Factor using the GCF: 18 + 27</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q22" data-i="0">3(6 + 9)</button><button class="opt" data-q="q22" data-i="1">9(2 + 3)</button><button class="opt" data-q="q22" data-i="2">9(2 + 27)</button><button class="opt" data-q="q22" data-i="3">9(9 + 18)</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q23" data-n="23" data-sec="L6">
+      <div class="qhead"><span class="qn">23</span> <span class="qp">Factor using the GCF: 20<i class="v">x</i> + 28</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q23" data-i="0">4(5<i class="v">x</i> + 28)</button><button class="opt" data-q="q23" data-i="1">2(10<i class="v">x</i> + 14)</button><button class="opt" data-q="q23" data-i="2">4<i class="v">x</i>(5 + 7)</button><button class="opt" data-q="q23" data-i="3">4(5<i class="v">x</i> + 7)</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<h2 class="sec">Lesson 7 · Like Terms</h2>
+<div class="qcard" id="q24" data-n="24" data-sec="L7">
+      <div class="qhead"><span class="qn">24</span> <span class="qp">In 9<i class="v">y</i> + 4, which is the constant?</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q24" data-i="0">9</button><button class="opt" data-q="q24" data-i="1">4</button><button class="opt" data-q="q24" data-i="2"><i class="v">y</i></button><button class="opt" data-q="q24" data-i="3">9<i class="v">y</i></button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q25" data-n="25" data-sec="L7">
+      <div class="qhead"><span class="qn">25</span> <span class="qp">What is the coefficient of the term <i class="v">n</i>?</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q25" data-i="0">1</button><button class="opt" data-q="q25" data-i="1">0</button><button class="opt" data-q="q25" data-i="2"><i class="v">n</i></button><button class="opt" data-q="q25" data-i="3">There is none</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q26" data-n="26" data-sec="L7">
+      <div class="qhead"><span class="qn">26</span> <span class="qp">Which pair are like terms?</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q26" data-i="0">4<i class="v">a</i> and 4<i class="v">b</i></button><button class="opt" data-q="q26" data-i="1">5<i class="v">x</i><sup>2</sup> and 5<i class="v">x</i></button><button class="opt" data-q="q26" data-i="2">3<i class="v">x</i><i class="v">y</i> and 3<i class="v">x</i></button><button class="opt" data-q="q26" data-i="3">5<i class="v">x</i><sup>2</sup> and −2<i class="v">x</i><sup>2</sup></button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q27" data-n="27" data-sec="L7">
+      <div class="qhead"><span class="qn">27</span> <span class="qp">Simplify: 16<i class="v">x</i> + 9 + 7<i class="v">x</i></span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q27" data-i="0">32<i class="v">x</i></button><button class="opt" data-q="q27" data-i="1">23<i class="v">x</i><sup>2</sup> + 9</button><button class="opt" data-q="q27" data-i="2">16<i class="v">x</i> + 16</button><button class="opt" data-q="q27" data-i="3">23<i class="v">x</i> + 9</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q28" data-n="28" data-sec="L7">
+      <div class="qhead"><span class="qn">28</span> <span class="qp">Simplify: 6<i class="v">a</i> + 8<i class="v">b</i> − 3<i class="v">b</i> + 2<i class="v">a</i> + 5</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q28" data-i="0">13<i class="v">a</i><i class="v">b</i> + 5</button><button class="opt" data-q="q28" data-i="1">8<i class="v">a</i> + 5<i class="v">b</i> + 5</button><button class="opt" data-q="q28" data-i="2">18<i class="v">a</i><i class="v">b</i></button><button class="opt" data-q="q28" data-i="3">8<i class="v">a</i> + 11<i class="v">b</i> + 5</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q29" data-n="29" data-sec="L7">
+      <div class="qhead"><span class="qn">29</span> <span class="qp">Simplify: 3(4<i class="v">x</i> + 5) − 2<i class="v">x</i></span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q29" data-i="0">10<i class="v">x</i> + 5</button><button class="opt" data-q="q29" data-i="1">25<i class="v">x</i></button><button class="opt" data-q="q29" data-i="2">10<i class="v">x</i> + 15</button><button class="opt" data-q="q29" data-i="3">14<i class="v">x</i> + 15</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q30" data-n="30" data-sec="L7">
+      <div class="qhead"><span class="qn">30</span> <span class="qp">Simplify: 0.5(8<i class="v">x</i> + 12) + 3</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q30" data-i="0">4<i class="v">x</i> + 9</button><button class="opt" data-q="q30" data-i="1">4<i class="v">x</i> + 6</button><button class="opt" data-q="q30" data-i="2">8<i class="v">x</i> + 9</button><button class="opt" data-q="q30" data-i="3">4<i class="v">x</i> + 15</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<h2 class="sec">Bonus · Lesson 5 · Properties</h2>
+<div class="intro">This lesson is <b>not in your notes</b>. Try these only if your teacher taught the properties.</div>
+<div class="qcard" id="q31" data-n="31" data-sec="L5">
+      <div class="qhead"><span class="qn">31</span> <span class="qp">Which property does 12 + 9 = 9 + 12 show?</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q31" data-i="0">Commutative</button><button class="opt" data-q="q31" data-i="1">Distributive</button><button class="opt" data-q="q31" data-i="2">Identity</button><button class="opt" data-q="q31" data-i="3">Associative</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q32" data-n="32" data-sec="L5">
+      <div class="qhead"><span class="qn">32</span> <span class="qp">Which property does (5 · 2) · 7 = 5 · (2 · 7) show?</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q32" data-i="0">Associative</button><button class="opt" data-q="q32" data-i="1">Commutative</button><button class="opt" data-q="q32" data-i="2">Distributive</button><button class="opt" data-q="q32" data-i="3">Identity</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+<div class="qcard" id="q33" data-n="33" data-sec="L5">
+      <div class="qhead"><span class="qn">33</span> <span class="qp">Which equation shows the Identity Property?</span> <span class="mark"></span></div>
+      <div class="opts"><button class="opt" data-q="q33" data-i="0">15 + 1 = 16</button><button class="opt" data-q="q33" data-i="1">15 · 0 = 0</button><button class="opt" data-q="q33" data-i="2">15 − 15 = 0</button><button class="opt" data-q="q33" data-i="3">15 · 1 = 15</button></div>
+      <div class="revealbox" hidden></div>
+    </div>
+
+  <div class="checkzone">
+    <button class="bigbtn" id="checkbtn">CHECK MY ANSWERS ✔</button>
+    <div class="score" id="scoreline"></div>
+    <div class="bysec" id="bysec"></div>
+    <button class="clearq" id="clearq" type="button">Start over</button>
+  </div>
+
+  <div class="parent">
+    <h2>🔒 Parent zone — answer key</h2>
+    <div>Enter the password to reveal the correct answers:
+      <input type="password" id="pw" inputmode="numeric" autocomplete="off">
+      <button id="unlock">Unlock</button>
+    </div>
+    <div class="pwmsg" id="pwmsg"></div>
+    <div class="reviewlist" id="reviewlist"></div>
+  </div>
+
+<script>
+
+
+
+function sha256Bytes(msgBytes){
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l=msgBytes.length, bitLen=l*8;
+  const padded=new Uint8Array(((l+9+63)>>6)<<6);
+  padded.set(msgBytes); padded[l]=0x80;
+  const dv=new DataView(padded.buffer);
+  dv.setUint32(padded.length-8, Math.floor(bitLen/4294967296));
+  dv.setUint32(padded.length-4, bitLen>>>0);
+  const w=new Int32Array(64);
+  const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let i=0;i<padded.length;i+=64){
+    for(let t=0;t<16;t++) w[t]=dv.getInt32(i+t*4);
+    for(let t=16;t<64;t++){
+      const s0=rotr(w[t-15],7)^rotr(w[t-15],18)^(w[t-15]>>>3);
+      const s1=rotr(w[t-2],17)^rotr(w[t-2],19)^(w[t-2]>>>10);
+      w[t]=(w[t-16]+s0+w[t-7]+s1)|0;
+    }
+    let[a,b,c,d,e,f,g,h]=H;
+    for(let t=0;t<64;t++){
+      const S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+      const ch=(e&f)^(~e&g);
+      const t1=(h+S1+ch+K[t]+w[t])|0;
+      const S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+      const maj=(a&b)^(a&c)^(b&c);
+      const t2=(S0+maj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+    }
+    H=[ (H[0]+a)|0,(H[1]+b)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0 ];
+  }
+  const out=new Uint8Array(32); const ov=new DataView(out.buffer);
+  for(let i=0;i<8;i++) ov.setInt32(i*4,H[i]);
+  return out;
+}
+function utf8(s){ return new TextEncoder().encode(s); }
+function hex(bytes){ return Array.from(bytes).map(b=>b.toString(16).padStart(2,'0')).join(''); }
+function shaHex(s){ return hex(sha256Bytes(utf8(s))); }
+function b64ToBytes(b64){ const bin=atob(b64); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i); return a; }
+function decryptReveal(b64, pw, salt, magic){
+  const enc=b64ToBytes(b64);
+  const out=new Uint8Array(enc.length);
+  let blk=0, off=0;
+  while(off<enc.length){
+    const ks=sha256Bytes(utf8(pw+'|'+salt+'|'+blk));
+    for(let i=0;i<32 && off<enc.length;i++,off++) out[off]=enc[off]^ks[i];
+    blk++;
+  }
+  let text;
+  try{ text=new TextDecoder('utf-8',{fatal:true}).decode(out); }catch(e){ return null; }
+  if(!text.startsWith(magic)) return null;
+  try{ return JSON.parse(text.slice(magic.length)); }catch(e){ return null; }
+}
+
+
+
+const SALT = "wasiendo-ch6-expr-2026-12";
+const MAGIC = "OK!";
+const SECS = [["L1", "Lesson 1 · Exponents"], ["L2", "Lesson 2 · Order of Operations"], ["L3", "Lesson 3 · Variables & Expressions"], ["L4", "Lesson 4 · Words → Math"], ["L6", "Lesson 6 · Distribute & Factor"], ["L7", "Lesson 7 · Like Terms"], ["L5", "Bonus · Lesson 5 · Properties"]];
+const GRADE = {"q1": "f1841344584600b8bede78d3f06b1b7bf806f7087e35552c4bd37931ff701ac7", "q2": "8c11811b183e7c8aa139b29651b9aac6d5526ebb71cf3cc71f0f1b093d0852ac", "q3": "2eb785a007d41fc88036509a2dd79932f90b590b3f93091ef1b12bc21a56a458", "q4": "011738e623260e81c10f527ad4e83cdf99138f771c501713032231145a1b55c9", "q5": "db00256f065f5bcf8a2818fcd77bb3d9fafc48ed15fb5b79188b5c5f096273d1", "q6": "e9d7fbb6ad8849acb53b292792f3329ae8c9b8f3b6f631ff1f17490f0b5dddbb", "q7": "8b1b3571c9eb9761a2d2209c28ca813f1bb737c2032f7ab540b2d972f97996c0", "q8": "ef6f56afc4a58cafd94db56074dae5bc65e41fcc7aa6a6bf5604861733afab02", "q9": "76e199e2abb53645967c0a851938ee0afb556fc1f6d5e2823551733cf78c32b2", "q10": "80989c0fa52a705fcd81bcd47596438a101c9dc272675902afa31624e4737f28", "q11": "4eea86128cbdd57f9efb7fa39363ce61bdd6a5811411a28409f01fc2ebe4f1ab", "q12": "6e02db3aec9f352ecafa54b953c9f310c21afa53b22e443316ecbf6c7e3c3dbc", "q13": "0b2374bef882d3bb362d308619e286786739db4fcd32adc6f6fed4c6d68dbd81", "q14": "f25e00ea4dea32c2b8f31f6832f059af0f6cb30b9f0871f8f5a38cfa5b2a1444", "q15": "bfead96b5550abbb755314b50664fc658270364699f38abaf39cf09876ddab2b", "q16": "3a071c30e56b1b3ef953c86f16726d56ed3ffdb61eaca883d3503d24d8efcc31", "q17": "624c912148770469f3a359560ac1127bc43a207bb5de494fbc9dc2a1ce3ad956", "q18": "cccd7af9dba7b593e99c49870daa5f7baa3330b014c00958dc35c9f839d1cfc7", "q19": "825d8e487b0c598986c88f8d707571424f953694c918107b4ef7b520fc0c9695", "q20": "eac53e27dee04952e23e895de081fc37bf566129389931f864b75dd6ce023439", "q21": "1178f13e53026fbc4af615eb06abcead84680d2695f3685c650226f9da52429d", "q22": "c5e62925282187e13525c7da0cf4b1f56861b7e67308ca598ce7ca5dafa769b6", "q23": "0e194698e48116e4eef87f1a46dc0a2b0b1f638f2566022c6ce42f2bc8dd2c3b", "q24": "dfc9055fa6fa8e90cb6af61fb38497a784203393446845d1161a1110c5fa72ca", "q25": "77561676dbaca42eb5ce1bf0552d16f3702f8ab65107f4a54a15e4f231f6c5ae", "q26": "438667d19d14ff7cc116de756b4167cc1132ab44ef6fb1674c9259e873a29268", "q27": "76e1b3878cac18b3b46443ecf49634a6c78f4d0a1f86f622425c76ed183676b4", "q28": "5e82791efafd1b4cd1b2be38ea98220386fe1f327e40dcfce0c9764105372ef2", "q29": "7d00feac9089944538fa007be69a073530ce7c4a8068f9224d3fd1013daa4583", "q30": "df98722da36a9d04e6181edbc52f0cf07abeaf2f43191073286ae3b3473ca093", "q31": "221aa9a0c5892a7e56a13d8769f9fbb5d383accc2285df31aa4bbd8b85444bc2", "q32": "0a65f0942e5e08fd8725c923bbdbb42951b5ec7a45de754a1bfd17c4805fea69", "q33": "1a400c671db0d0ae485b61aa4b94e752cc3c902d9137b7ff93fdd73f7b3010f6"};
+const ENC = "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";
+const NQ = 33;
+const picks = {};
+const QKEY = 'wa-ch6-quiz-v1';
+function saveP() { try { localStorage.setItem(QKEY, JSON.stringify(picks)); } catch (e) {} }
+function progress() {
+  const d = Object.keys(picks).length;
+  document.getElementById('done').textContent = d;
+  document.getElementById('barfill').style.width = (100 * d / NQ) + '%';
+}
+try {
+  const s = JSON.parse(localStorage.getItem(QKEY) || '{}');
+  Object.keys(s).forEach(q => {
+    const b = document.querySelector('.opt[data-q="' + q + '"][data-i="' + s[q] + '"]');
+    if (b) { picks[q] = s[q]; b.classList.add('sel'); }
+  });
+} catch (e) {}
+progress();
+let locked = false;
+
+document.querySelectorAll('.opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (locked) return;
+    const q = btn.dataset.q;
+    picks[q] = parseInt(btn.dataset.i, 10); saveP();
+    const card = document.getElementById(q);
+    card.querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
+    btn.classList.add('sel');
+    card.classList.remove('right', 'wrong');
+    const done = Object.keys(picks).length;
+    document.getElementById('done').textContent = done;
+    document.getElementById('barfill').style.width = (100 * done / NQ) + '%';
+  });
+});
+
+document.getElementById('checkbtn').addEventListener('click', () => {
+  let right = 0, wrong = 0, unanswered = 0;
+  document.querySelectorAll('.qcard').forEach(card => {
+    const q = card.id;
+    card.classList.remove('right', 'wrong');
+    if (!(q in picks)) { unanswered++; return; }
+    const h = shaHex(q + '|' + picks[q] + '|' + SALT);
+    if (h === GRADE[q]) { card.classList.add('right'); right++; }
+    else { card.classList.add('wrong'); wrong++; }
+  });
+  let msg = '⭐ ' + right + ' right';
+  if (wrong) msg += ' · <span class="flagged">' + wrong + ' flagged — scroll up, look again, and CHECK again!</span>';
+  if (unanswered) msg += ' · ' + unanswered + ' not answered yet';
+  if (!wrong && !unanswered) msg = '🏆 ALL ' + right + ' RIGHT — you are ready for the Chapter 6 test!';
+  document.getElementById('scoreline').innerHTML = msg;
+  const tally = {};
+  document.querySelectorAll('.qcard').forEach(card => {
+    const s = card.dataset.sec; tally[s] = tally[s] || { r: 0, t: 0 }; tally[s].t++;
+    if (card.classList.contains('right')) tally[s].r++;
+  });
+  document.getElementById('bysec').innerHTML = SECS.map(s => '<span class="secchip' + (tally[s[0]].r === tally[s[0]].t ? ' full' : '') + '">' +
+    s[1] + ' <b>' + tally[s[0]].r + '/' + tally[s[0]].t + '</b></span>').join('');
+  const firstWrong = document.querySelector('.qcard.wrong');
+  if (firstWrong) firstWrong.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+document.getElementById('unlock').addEventListener('click', () => {
+  const pw = document.getElementById('pw').value.trim();
+  const data = decryptReveal(ENC, pw, SALT, MAGIC);
+  const msgEl = document.getElementById('pwmsg');
+  if (!data) { msgEl.textContent = 'Wrong password.'; return; }
+  msgEl.textContent = '';
+  locked = true;
+  const flaggedNames = [];
+  document.querySelectorAll('.qcard').forEach(card => {
+    const q = card.id, info = data[q];
+    const opts = card.querySelectorAll('.opt');
+    opts[info.a].classList.add('showright');
+    const box = card.querySelector('.revealbox');
+    box.hidden = false;
+    box.innerHTML = '✔ ' + opts[info.a].innerHTML + (info.n ? ' — ' + info.n : '');
+    if (card.classList.contains('wrong') || !(q in picks)) {
+      flaggedNames.push('#' + card.dataset.n);
+    }
+  });
+  document.getElementById('reviewlist').innerHTML = flaggedNames.length
+    ? '<b>Review together:</b> ' + flaggedNames.join(', ')
+    : '<b>Nothing left to review — she got them all.</b>';
+});
+
+
+let clearArmed = false;
+document.getElementById('clearq').addEventListener('click', () => {
+  if (!clearArmed) { clearArmed = true; document.getElementById('clearq').textContent = 'Tap again to erase my answers'; return; }
+  try { localStorage.removeItem(QKEY); } catch (e) {}
+  location.reload();
+});
+
+</script>
+</body></html>
